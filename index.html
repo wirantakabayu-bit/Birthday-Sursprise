@@ -19,9 +19,11 @@
 </head>
 
 <body>
-<audio autoplay loop>
+<!-- BACKGROUND MUSIC -->
+<audio id="backgroundMusic" loop preload="auto">
     <source src="assets/music/birthday-song.mp3" type="audio/mpeg">
 </audio>
+
     <!-- DECORATIONS -->
     <div class="floating flower flower-1">🌷</div>
     <div class="floating flower flower-2">🌸</div>
@@ -65,9 +67,9 @@
                 <span>LOVE ♡</span>
             </div>
 
-            <a href="#memories" class="button">
-                Start Our Journey ♡
-            </a>
+            <a href="#memories" class="start-btn" id="startJourney">
+    Start Our Journey ♡
+</a>
 
             <p class="handwriting">
                 A little gift, from my heart to yours.
@@ -686,6 +688,19 @@
         <p class="footer-heart">♡</p>
 
     </footer>
+
+<script>
+    const startButton = document.getElementById("startJourney");
+    const backgroundMusic = document.getElementById("backgroundMusic");
+
+    startButton.addEventListener("click", function () {
+        backgroundMusic.volume = 0.5;
+
+        backgroundMusic.play().catch(function (error) {
+            console.log("Musik gagal diputar:", error);
+        });
+    });
+</script>
 
 </body>
 </html>
